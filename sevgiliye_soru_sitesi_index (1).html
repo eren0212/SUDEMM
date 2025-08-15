@@ -5,95 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Evet, Hayırlı Sorular</title>
   <style>
-    :root {
-      --bg1: #000; /* Siyah */
-      --bg2: #fff; /* Beyaz */
-      --card: #ffffffcc;
-      --text: #222;
-      --accent: #000;
-      --muted: #666;
+    :root{
+      --bg1:#ff9ec4; --bg2:#ffd1dc; --bg3:#b5d8ff; --card:#ffffffcc; --text:#222;
+      --accent:#ff4f8a; --accent-2:#6c8cff; --muted:#6b7280;
     }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Arial, sans-serif;
+      color:var(--text); overflow-x:hidden;
+      display:flex; align-items:center; justify-content:center; padding:24px;
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      height: 100%;
-      margin: 0;
-      font-family: Arial, sans-serif;
-      color: var(--text);
-      overflow-x: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      background: radial-gradient(1200px 800px at 10% 10%, #ffffff33, transparent 60%),
+                 radial-gradient(1000px 800px at 90% 20%, #ffffff22, transparent 60%),
+                 linear-gradient(120deg, var(--bg1), var(--bg2) 50%, var(--bg3));
       background-attachment: fixed;
     }
-
-    .app {
-      position: relative;
-      width: 100%;
-      max-width: 760px;
-      z-index: 1;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: 0 10px 40px #00000022;
-      text-align: center;
-    }
-
-    h1 {
-      margin: 0 0 4px;
-      font-size: 28px;
-    }
-
-    .subtitle {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .question-box {
-      background: #fff;
-      border-radius: 18px;
-      padding: 18px 16px;
-      margin: 8px 0 14px;
-      border: 1px solid #e5e7eb;
-      min-height: 84px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 18px;
-      line-height: 1.45;
-    }
-
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      cursor: pointer;
-    }
-
-    button.primary:active {
-      transform: translateY(1px);
-    }
+    .veil{position:fixed; inset:-20vmax; filter:blur(70px); opacity:.45; z-index:-1;
+      background: conic-gradient(from 180deg at 50% 50%, #ff7aa7 0deg, #ffd5e2 90deg, #9bc2ff 180deg, #ffd5e2 270deg, #ff7aa7 360deg);
+      animation: swirl 22s linear infinite;}
+    @keyframes swirl{to{transform:rotate(360deg)}}
+    .app{position:relative; width:100%; max-width:760px; z-index:1}
+    .card{background: var(--card); border-radius:24px; padding:22px; box-shadow:0 10px 40px #00000022; text-align:center;}
+    h1{margin:0 0 4px; font-size:28px;}
+    .subtitle{margin:0 0 18px; color:var(--muted); font-size:14px}
+    .question-box{background:#fff; border-radius:18px; padding:18px 16px; margin:8px 0 14px;
+      border:1px solid #e5e7eb; min-height:84px; display:flex; align-items:center; justify-content:center;
+      text-align:center; font-size:18px; line-height:1.45;}
+    button.primary{background:var(--accent); color:#fff; border:none; border-radius:12px; padding:10px 14px; cursor:pointer;}
+    button.primary:active{transform:translateY(1px);}
   </style>
 </head>
 <body>
 
+  <div class="veil"></div>
   <div class="app">
     <div class="card">
-      <h1>💖 Hoş Geldiniz Sude Hanım</h1>
+      <h1>💖 Hoş Geldiniz Sude Hanım </h1>
       <p class="subtitle">Rastgele sorular — hafif tanışma aşamasına uygun 💌</p>
-      <div class="question-box" id="question">Hadi Bakalım Sudecim Başla “Yeni Soru”ya bas NOT: Cevapları Çalıştığın İçin Önünde Bi Kağıt Vardır Ona yazılıp bana atılcak !!! ✨</div>
+      <div class="question-box" id="question">Hadi Bakalım Sudecim Başla “Yeni Soru”ya bas  NOT: Cevapları Çalıştığın İçin Önünde Bi Kağıt Vardır Ona yazılıp bana atılcak !!! ✨</div>
       <button class="primary" id="nextBtn">Yeni Soru ▶</button>
     </div>
   </div>
@@ -137,8 +87,8 @@
     const nextBtn = document.getElementById('nextBtn');
     let index = 0;
 
-    nextBtn.addEventListener('click', () => {
-      if (index < questions.length) {
+    nextBtn.addEventListener('click', ()=>{
+      if(index < questions.length){
         qBox.textContent = questions[index];
         index++;
       } else {
